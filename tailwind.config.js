@@ -4,20 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: {
-          DEFAULT: '#3b82f6',
-          dark: '#2563eb',
-          light: '#60a5fa',
-          muted: 'rgba(59,130,246,0.15)',
+        ink: {
+          DEFAULT: '#141413',
+          2: '#3C3B3A',
+          3: '#7A7977',
         },
-        dark: {
-          base: '#090912',
-          elevated: '#0f0f1c',
-          card: '#141422',
-          border: 'rgba(255,255,255,0.07)',
+        parchment: {
+          DEFAULT: '#FAF9F5',
+          2: '#F0EFEA',
+          3: '#E8E7E2',
+        },
+        signal: {
+          orange: '#D97757',
+          'orange-hover': '#C4684A',
+          'orange-glow': '#F4C49A',
+          'orange-light': '#FBE9D8',
+          teal: '#4CA3C0',
+          'teal-light': '#C4E2EE',
+          sage: '#6BB89A',
+          'sage-light': '#C8E8DA',
         },
       },
       fontFamily: {
+        brand: ['Plus Jakarta Sans', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
@@ -30,8 +39,8 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         glowPulse: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.7' },
+          '0%, 100%': { opacity: '0.5' },
+          '50%': { opacity: '0.9' },
         },
       },
     },

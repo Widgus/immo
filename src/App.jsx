@@ -16,7 +16,7 @@ export default function App() {
   const [showDatenschutz, setShowDatenschutz] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#090912]">
+    <div className="min-h-screen bg-parchment">
       <Navbar />
       <main>
         <Hero />

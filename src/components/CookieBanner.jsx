@@ -32,23 +32,26 @@ export default function CookieBanner({ onDatenschutz }) {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50"
         >
-          <div className="bg-[#0f0f1c] border border-white/[0.1] rounded-2xl p-5 shadow-2xl">
-            <p className="text-slate-300 text-sm leading-relaxed mb-4">
+          <div
+            className="bg-parchment border border-parchment-3 rounded-2xl p-5"
+            style={{ boxShadow: '0 8px 40px rgba(20,20,19,0.15)' }}
+          >
+            <p className="text-ink/70 text-sm leading-relaxed mb-4">
               Wir verwenden Cookies für Analyse und Performance.{' '}
-              <button onClick={onDatenschutz} className="text-blue-400 hover:underline">
+              <button onClick={onDatenschutz} className="text-signal-teal hover:underline font-medium">
                 Datenschutzerklärung
               </button>
             </p>
             <div className="flex gap-2">
               <button
                 onClick={decline}
-                className="flex-1 text-xs font-semibold text-slate-400 hover:text-white border border-white/[0.1] hover:border-white/20 px-3 py-2 rounded-lg transition-colors"
+                className="flex-1 text-xs font-semibold text-ink/50 hover:text-ink border border-parchment-3 hover:border-ink/20 px-3 py-2 rounded-lg transition-colors"
               >
                 Ablehnen
               </button>
               <button
                 onClick={accept}
-                className="flex-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded-lg transition-colors"
+                className="flex-1 text-xs font-semibold text-parchment bg-signal-orange hover:bg-signal-orange-hover px-3 py-2 rounded-lg transition-colors"
               >
                 Akzeptieren
               </button>

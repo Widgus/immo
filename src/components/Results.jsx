@@ -40,16 +40,18 @@ const stats = [
     suffix: 'x',
     label: 'schneller',
     desc: 'Routineaufgaben, die heute Stunden dauern, gehen morgen in Minuten.',
-    color: 'text-blue-400',
-    glow: 'bg-blue-500/10',
+    color: 'text-signal-orange',
+    border: 'border-signal-orange/20',
+    glow: 'bg-signal-orange/[0.06]',
   },
   {
     value: 60,
     suffix: '%',
     label: 'weniger Büroarbeit',
     desc: 'Das Team gewinnt Stunden zurück, jede Woche. Mehr Zeit für das, was zählt.',
-    color: 'text-green-400',
-    glow: 'bg-green-500/10',
+    color: 'text-signal-sage',
+    border: 'border-signal-sage/20',
+    glow: 'bg-signal-sage/[0.06]',
   },
   {
     value: 0,
@@ -57,68 +59,68 @@ const stats = [
     prefix: 'Kein',
     label: 'neues Tool',
     desc: 'Keine Schulung, keine Migration, kein Widerstand im Team. Es läuft einfach.',
-    color: 'text-indigo-400',
-    glow: 'bg-indigo-500/10',
+    color: 'text-signal-teal',
+    border: 'border-signal-teal/20',
+    glow: 'bg-signal-teal/[0.06]',
   },
 ]
 
 export default function Results() {
   return (
-    <section id="results" className="py-24 sm:py-32 bg-[#090912] relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-blue-600/[0.05] rounded-full blur-[100px]" />
-      </div>
+    <section id="results" className="py-24 sm:py-32 bg-parchment relative overflow-hidden" style={{ borderTop: '1px solid rgba(20,20,19,0.07)' }}>
+      {/* Subtle warm glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at 60% 40%, rgba(217,119,87,0.06) 0%, transparent 60%)' }}
+        aria-hidden
+      />
 
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section label */}
         <motion.div {...fadeUp(0)} className="flex items-center gap-3 mb-6">
-          <span className="text-xs font-semibold text-green-400 uppercase tracking-widest">Das Ergebnis</span>
-          <div className="flex-1 h-px bg-white/[0.06]" />
+          <span className="text-[10px] font-bold tracking-[0.1em] uppercase text-signal-sage">Das Ergebnis</span>
+          <div className="flex-1 h-px bg-ink/[0.07]" />
         </motion.div>
 
         <motion.h2
           {...fadeUp(0.05)}
-          className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight mb-4 max-w-3xl"
+          className="font-brand font-extrabold text-[clamp(36px,5.5vw,72px)] leading-[0.97] tracking-[-0.022em] text-ink mb-6 max-w-3xl"
         >
-          Mehr Zeit beim Kunden. Mehr Abschlüsse.
+          Mehr Zeit beim Kunden.
           <br />
-          <span className="text-slate-400">Weniger Schreibtisch.</span>
+          <span className="text-ink/35">Mehr Abschlüsse.</span>
         </motion.h2>
 
-        <motion.p {...fadeUp(0.1)} className="text-slate-500 text-base mb-16 max-w-xl">
+        <motion.p {...fadeUp(0.1)} className="text-ink/50 text-lg mb-16 max-w-xl leading-relaxed">
           Das Büro wächst, ohne dass mehr Leute eingestellt werden müssen.
         </motion.p>
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-16">
-          {stats.map(({ value, suffix, prefix, label, desc, color, glow }, i) => (
+          {stats.map(({ value, suffix, prefix, label, desc, color, border, glow }, i) => (
             <motion.div
               key={label}
               {...fadeUp(0.1 + i * 0.08)}
-              className={`card-glass rounded-2xl p-7 transition-all duration-300 relative overflow-hidden`}
+              className={`card-light rounded-2xl p-7 relative overflow-hidden border ${border}`}
             >
               <div className={`absolute -top-8 -right-8 w-28 h-28 ${glow} rounded-full blur-2xl`} />
-              <div className={`text-5xl sm:text-6xl font-black mb-2 ${color}`}>
+              <div className={`text-5xl sm:text-6xl font-black mb-2 font-brand ${color}`}>
                 {prefix
                   ? <span>{prefix}</span>
                   : <AnimatedNumber to={value} suffix={suffix} />
                 }
               </div>
-              <div className="text-white font-bold text-base mb-2">{label}</div>
-              <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+              <div className="text-ink font-bold text-base mb-2">{label}</div>
+              <p className="text-ink/45 text-sm leading-relaxed">{desc}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Quote */}
-        <motion.div
-          {...fadeUp(0.4)}
-          className="text-center"
-        >
-          <p className="text-2xl sm:text-3xl font-black text-white mb-2">
+        <motion.div {...fadeUp(0.4)} className="text-center">
+          <p className="font-brand font-extrabold text-[clamp(22px,3.5vw,40px)] leading-tight tracking-[-0.02em] text-ink mb-2">
             „Nicht mehr Leute.
-            <span className="text-gradient"> Sondern mehr aus dem Team."</span>
+            <span className="text-ink/35"> Sondern mehr aus dem Team."</span>
           </p>
         </motion.div>
       </div>
